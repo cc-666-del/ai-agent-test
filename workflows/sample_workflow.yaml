@@ -1,0 +1,23 @@
+id: research_and_report
+name: Research and Report Workflow
+description: Research a topic and create a summary report
+variables:
+  topic: "renewable energy trends 2024"
+steps:
+  - id: search_info
+    name: Search for Information
+    description: Search for recent information about the topic
+    agent_task: "Search for recent articles and information about {{ topic }}"
+    depends_on: []
+    
+  - id: analyze_data
+    name: Analyze Information
+    description: Analyze the gathered information for key insights
+    agent_task: "Analyze the search results and identify key trends and statistics about {{ topic }}"
+    depends_on: [search_info]
+    
+  - id: generate_report
+    name: Generate Report
+    description: Create a summary report based on the analysis
+    agent_task: "Generate a comprehensive summary report about {{ topic }} based on the analysis"
+    depends_on: [analyze_data]
